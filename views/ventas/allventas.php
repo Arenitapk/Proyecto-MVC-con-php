@@ -1,7 +1,7 @@
 <div>
 
 <div class="container-fluid">
-<h1 class="mt-3">Sells list</h1>
+<h1 class="mt-3">Sales list</h1>
 
 <div class="card shadow-sm mt-5">
 <table class="table table-hover table-striped align-midle">
@@ -25,4 +25,4 @@
         <?php endforeach;?>
     </tbody>
     </table>
-    <a href="?c=venta&a=formventa" class="btn btn-success">Create sell</a>
+    <a href="?c=venta&a=formventa" class="btn btn-success">Create sale</a>

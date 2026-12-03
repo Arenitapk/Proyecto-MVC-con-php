@@ -8,11 +8,11 @@ class DataBase {
 
     public static function Connect() {
         try {
-            $conecction = new PDO("pgsql:host=".self::servidor.";port=5432;dbname=".self::nameDB.";user=".self::userDB.";password=".self::password);
-            $conecction->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-            return $conecction;
+            $connection = new PDO("pgsql:host=".self::servidor.";port=5432;dbname=".self::nameDB.";user=".self::userDB.";password=".self::password);
+            $connection->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+            return $connection;
         } catch (PDOException $e) {
-            return "It's throwing an error".$e->getMessage();
+            die( "It's throwing an error".$e->getMessage());
         }
     }
 }

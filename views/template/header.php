@@ -476,7 +476,7 @@
               <li class="nav-item">
                 <a href="?c=venta&a=showallsells" class="nav-link">
                   <i class="nav-icon bi bi-file-earmark"></i>
-                  <p>Sells</p>
+                  <p>Sales</p>
                 </a>
               </li>
               

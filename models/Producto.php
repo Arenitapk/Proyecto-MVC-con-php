@@ -48,6 +48,16 @@ class Producto {
             die($e->getMessage());
         }
     }
+    public function GetProductsSales() {
+        try {
+            $sql = "SELECT p.id, p.nombre, m.nombre as marca, p.precio, p.cantidad FROM productos p JOIN marcas m ON p.marca = m.id";
+            $consulta = $this->pdo->prepare($sql);
+            $consulta->execute();
+            return $consulta->fetchAll(PDO::FETCH_OBJ);
+        } catch (Exception $e) {
+            die($e->getMessage());
+        }
+    }
     public function GetProductById($id) {
         try {
             $sql = "SELECT * FROM productos WHERE id = ?";
