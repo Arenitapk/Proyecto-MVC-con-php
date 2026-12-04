@@ -1,4 +1,5 @@
 <?php
+ini_set('error_log', __DIR__.'/php_error.log');
 
 require "models/DataBase.php";
 

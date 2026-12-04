@@ -86,14 +86,14 @@ function agregarProducto(id) {
     let productoCarrito = carrito.find(p => p.id == id);
 
     if (productoCarrito) {
-        productoCarrito.unidades++;
+        productoCarrito.cantidad++;
     } else {
         carrito.push({
             id: producto.id,
             nombre: producto.nombre,
             marca: producto.marca,
             precio: Number(producto.precio),
-            unidades: 1
+            cantidad: 1
         });
     }
 
@@ -121,7 +121,7 @@ function pintarCarrito() {
     let total = 0;
 
     carrito.forEach(producto => {
-        let subtotal = producto.precio * producto.unidades;
+        let subtotal = producto.precio * producto.cantidad;
         total += subtotal;
 
         contenido += `
@@ -132,7 +132,7 @@ function pintarCarrito() {
                     <button class="btn btn-danger btn-sm mx-2"
                         onclick="modificarUnidades(${producto.id}, -1)">-</button>
 
-                    ${producto.unidades}
+                    ${producto.cantidad}
 
                     <button class="btn btn-success btn-sm mx-2"
                         onclick="modificarUnidades(${producto.id}, 1)">+</button>
@@ -159,9 +159,9 @@ function modificarUnidades(id, cantidad) {
 
     if (!producto) return;
 
-    producto.unidades += cantidad;
+    producto.cantidad += cantidad;
 
-    if (producto.unidades <= 0) {
+    if (producto.cantidad <= 0) {
         eliminarProducto(id);
         return;
     }
@@ -203,7 +203,10 @@ btnRegistrarVenta.addEventListener("click", function(){
                 })
             })
             const data = await resultado.json()
-
+            if (!data.ok) throw new Error('data.mensaje');
+            
+            carrito.length = 0;
+            alert("Venta Registrada con Id:"+data.idVenta);
         } catch (error) {
             alert(error.message)
         }
